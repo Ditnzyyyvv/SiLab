@@ -180,7 +180,14 @@
                 </svg>
                 <span>Edit Profil</span>
             </a>
-            <form method="POST" action="{{ route('logout') }}">
+            <form
+                method="POST"
+                action="{{ route('logout') }}"
+                data-confirm-title="Keluar dari SiLab?"
+                data-confirm-message="Sesi login Anda saat ini akan diakhiri dan Anda akan diarahkan kembali ke halaman awal."
+                data-confirm-type="warning"
+                data-confirm-button="Ya, Keluar"
+            >
                 @csrf
                 <button type="submit" title="Keluar" class="p-1.5 rounded-lg text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

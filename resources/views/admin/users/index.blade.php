@@ -150,7 +150,15 @@
                                     <div class="inline-flex items-center justify-end gap-2">
                                         <x-action-edit-button :href="route('admin.users.edit', $item)" title="Edit Pengguna" />
                                         @if($item->id !== Auth::id())
-                                            <form action="{{ route('admin.users.destroy', $item) }}" method="POST" class="inline-flex" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun {{ addslashes($item->nama) }}?');">
+                                            <form
+                                                action="{{ route('admin.users.destroy', $item) }}"
+                                                method="POST"
+                                                class="inline-flex"
+                                                data-confirm-title="Hapus Akun Pengguna?"
+                                                data-confirm-message="Apakah Anda yakin ingin menghapus akun {{ $item->nama }}? Pengguna tidak akan bisa masuk lagi ke SiLab."
+                                                data-confirm-type="danger"
+                                                data-confirm-button="Ya, Hapus Pengguna"
+                                            >
                                                 @csrf
                                                 @method('DELETE')
                                                 <x-action-delete-button title="Hapus Pengguna" />

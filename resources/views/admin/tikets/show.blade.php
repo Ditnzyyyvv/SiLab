@@ -209,7 +209,15 @@
                     </div>
 
                     <div x-show="openReject" x-collapse class="mt-4 pt-4 border-t border-rose-100">
-                        <form action="{{ route('admin.tikets.tolak', $tiket) }}" method="POST" class="space-y-3">
+                        <form
+                            action="{{ route('admin.tikets.tolak', $tiket) }}"
+                            method="POST"
+                            class="space-y-3"
+                            data-confirm-title="Tolak Tiket Pengaduan?"
+                            data-confirm-message="Apakah Anda yakin ingin menolak tiket {{ $tiket->nomor_tiket }}? Status tiket akan berubah menjadi Ditolak."
+                            data-confirm-type="danger"
+                            data-confirm-button="Ya, Tolak Tiket"
+                        >
                             @csrf
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Penolakan (Wajib Diisi) *</label>
@@ -219,7 +227,7 @@
                                 @enderror
                             </div>
                             <div class="flex justify-end">
-                                <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menolak tiket ini?')" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">
+                                <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">
                                     Konfirmasi Penolakan Tiket
                                 </button>
                             </div>
@@ -290,9 +298,16 @@
                                     Teknisi telah menyelesaikan perbaikan pada aset ini. Karena tiket ini dilaporkan oleh tamu (tanpa akun login), Admin Lab bertanggung jawab melakukan verifikasi akhir fisik dan mengonfirmasi penutupan tiket secara resmi.
                                 </p>
                                 <div class="mt-4">
-                                    <form action="{{ route('admin.tikets.konfirmasi-tamu', $tiket) }}" method="POST">
+                                    <form
+                                        action="{{ route('admin.tikets.konfirmasi-tamu', $tiket) }}"
+                                        method="POST"
+                                        data-confirm-title="Konfirmasi & Tutup Tiket Tamu?"
+                                        data-confirm-message="Apakah Anda telah memeriksa fisik perangkat dan menyetujui penutupan tiket {{ $tiket->nomor_tiket }} secara resmi?"
+                                        data-confirm-type="success"
+                                        data-confirm-button="Ya, Konfirmasi & Tutup"
+                                    >
                                         @csrf
-                                        <button type="submit" onclick="return confirm('Apakah Anda telah memeriksa fisik perangkat dan menyetujui penutupan tiket ini?')" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                                        <button type="submit" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
                                             ✓ Konfirmasi & Tutup Tiket Tamu Ini
                                         </button>
                                     </form>

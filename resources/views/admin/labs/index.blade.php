@@ -74,7 +74,15 @@
                                 <td class="px-5 py-3.5 text-right whitespace-nowrap">
                                     <div class="inline-flex items-center justify-end gap-2">
                                         <x-action-edit-button :href="route('admin.labs.edit', $lab)" title="Edit Lab" />
-                                        <form method="POST" action="{{ route('admin.labs.destroy', $lab) }}" class="inline-flex" onsubmit="return confirm('Apakah Anda yakin ingin menghapus laboratorium {{ addslashes($lab->nama) }}?');">
+                                        <form
+                                            method="POST"
+                                            action="{{ route('admin.labs.destroy', $lab) }}"
+                                            class="inline-flex"
+                                            data-confirm-title="Hapus Laboratorium?"
+                                            data-confirm-message="Apakah Anda yakin ingin menghapus laboratorium {{ $lab->nama }}? Tindakan ini tidak dapat dibatalkan."
+                                            data-confirm-type="danger"
+                                            data-confirm-button="Ya, Hapus Lab"
+                                        >
                                             @csrf
                                             @method('DELETE')
                                             <x-action-delete-button title="Hapus Lab" />

@@ -275,5 +275,7 @@
                 </main>
             </div>
         </div>
+        <!-- Global Action Confirmation Modal -->
+        <x-silab-confirm-modal />
     </body>
 </html>

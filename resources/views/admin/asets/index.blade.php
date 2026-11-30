@@ -157,7 +157,15 @@
                                         <!-- Edit -->
                                         <x-action-edit-button :href="route('admin.asets.edit', $aset)" title="Edit Aset" />
                                         <!-- Delete -->
-                                        <form method="POST" action="{{ route('admin.asets.destroy', $aset) }}" class="inline-flex" onsubmit="return confirm('Hapus aset {{ addslashes($aset->nama) }} ({{ $aset->kode_aset }})?');">
+                                        <form
+                                            method="POST"
+                                            action="{{ route('admin.asets.destroy', $aset) }}"
+                                            class="inline-flex"
+                                            data-confirm-title="Hapus Aset Laboratorium?"
+                                            data-confirm-message="Apakah Anda yakin ingin menghapus aset {{ $aset->nama }} ({{ $aset->kode_aset }})? Data aset akan dipindahkan ke arsip hapus."
+                                            data-confirm-type="danger"
+                                            data-confirm-button="Ya, Hapus Aset"
+                                        >
                                             @csrf
                                             @method('DELETE')
                                             <x-action-delete-button title="Hapus Aset" />

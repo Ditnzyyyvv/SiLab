@@ -45,9 +45,16 @@
                                     </p>
                                     <div class="mt-4 flex flex-wrap gap-3">
                                         <!-- Form Konfirmasi Setuju -->
-                                        <form action="{{ route('member.tikets.konfirmasi', $tiket) }}" method="POST">
+                                        <form
+                                            action="{{ route('member.tikets.konfirmasi', $tiket) }}"
+                                            method="POST"
+                                            data-confirm-title="Konfirmasi Perbaikan Selesai?"
+                                            data-confirm-message="Apakah Anda sudah memeriksa perangkat dan yakin menyetujui penutupan tiket {{ $tiket->nomor_tiket }}?"
+                                            data-confirm-type="success"
+                                            data-confirm-button="Ya, Konfirmasi Selesai"
+                                        >
                                             @csrf
-                                            <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menyetujui dan mengonfirmasi penyelesaian tiket ini?')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">
+                                            <button type="submit" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors">
                                                 ✓ Setuju & Konfirmasi Selesai
                                             </button>
                                         </form>
@@ -60,7 +67,15 @@
 
                                     <!-- Form Alasan Buka Kembali -->
                                     <div x-show="openReopen" x-collapse class="mt-4 pt-4 border-t border-emerald-200">
-                                        <form action="{{ route('member.tikets.reopen', $tiket) }}" method="POST" class="space-y-3">
+                                        <form
+                                            action="{{ route('member.tikets.reopen', $tiket) }}"
+                                            method="POST"
+                                            class="space-y-3"
+                                            data-confirm-title="Buka Kembali Tiket?"
+                                            data-confirm-message="Tiket {{ $tiket->nomor_tiket }} akan dikembalikan ke status Diproses agar teknisi menindaklanjuti kendala kembali."
+                                            data-confirm-type="warning"
+                                            data-confirm-button="Ya, Buka Kembali"
+                                        >
                                             @csrf
                                             <div>
                                                 <label class="block text-xs font-bold text-rose-950 mb-1">
