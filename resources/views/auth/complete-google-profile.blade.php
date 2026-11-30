@@ -29,9 +29,14 @@
         </div>
     </div>
 
-    @if(session('info'))
-        <div class="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
-            {{ session('info') }}
+    @if(session('info') || $errors->any())
+        <div class="space-y-3 mb-4">
+            @if(session('info'))
+                <x-silab-alert type="warning" title="Lengkapi Identitas" :message="session('info')" />
+            @endif
+            @if($errors->any())
+                <x-silab-alert type="error" title="Periksa Input Anda" :message="$errors->first()" />
+            @endif
         </div>
     @endif
 

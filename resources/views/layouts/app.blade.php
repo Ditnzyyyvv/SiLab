@@ -233,6 +233,44 @@
                         </div>
                     @endisset
 
+                    <!-- Global Flash & Validation Alerts (Uiverse.io Hint Block Style) -->
+                    @php
+                        $flashStatusMessage = match (session('status')) {
+                            'profile-updated' => ['type' => 'success', 'title' => 'Profil Diperbarui', 'message' => 'Informasi profil dan foto akun Anda berhasil disimpan.'],
+                            'password-updated' => ['type' => 'success', 'title' => 'Kata Sandi Diperbarui', 'message' => 'Kata sandi akun Anda berhasil diubah.'],
+                            'verification-link-sent' => ['type' => 'info', 'title' => 'Verifikasi Terkirim', 'message' => 'Tautan verifikasi baru telah dikirim ke alamat email Anda.'],
+                            default => session('status') ? ['type' => 'info', 'title' => 'Informasi', 'message' => session('status')] : null,
+                        };
+                        $hasGlobalAlerts = session('success') || session('error') || session('warning') || session('info') || $flashStatusMessage || $errors->any();
+                    @endphp
+                    @if($hasGlobalAlerts)
+                        <div class="mb-5 space-y-3">
+                            @if(session('success'))
+                                <x-silab-alert type="success" :message="session('success')" />
+                            @endif
+
+                            @if(session('error'))
+                                <x-silab-alert type="error" :message="session('error')" />
+                            @endif
+
+                            @if(session('warning'))
+                                <x-silab-alert type="warning" :message="session('warning')" />
+                            @endif
+
+                            @if(session('info'))
+                                <x-silab-alert type="info" :message="session('info')" />
+                            @endif
+
+                            @if($flashStatusMessage)
+                                <x-silab-alert :type="$flashStatusMessage['type']" :title="$flashStatusMessage['title']" :message="$flashStatusMessage['message']" />
+                            @endif
+
+                            @if($errors->any())
+                                <x-silab-alert type="error" title="Periksa Kembali Input Anda" :message="$errors->first()" />
+                            @endif
+                        </div>
+                    @endif
+
                     {{ $slot }}
                 </main>
             </div>

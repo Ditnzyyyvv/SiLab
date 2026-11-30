@@ -4,9 +4,14 @@
         <p class="text-sm text-slate-500 mt-1">Buat akun Member (opsional) untuk memantau riwayat tiket & notifikasi</p>
     </div>
 
-    @if(session('error'))
-        <div class="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 leading-relaxed">
-            {{ session('error') }}
+    @if(session('error') || $errors->any())
+        <div class="space-y-3 mb-4">
+            @if(session('error'))
+                <x-silab-alert type="error" :message="session('error')" />
+            @endif
+            @if($errors->any())
+                <x-silab-alert type="error" title="Pendaftaran Gagal" :message="$errors->first()" />
+            @endif
         </div>
     @endif
 

@@ -5,17 +5,21 @@
     </div>
 
     <!-- Flash Alerts -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    @if(session('status') || session('error') || session('info') || $errors->any())
+        <div class="space-y-3 mb-4">
+            <x-auth-session-status :status="session('status')" />
 
-    @if(session('error'))
-        <div class="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 leading-relaxed">
-            {{ session('error') }}
-        </div>
-    @endif
+            @if(session('error'))
+                <x-silab-alert type="error" :message="session('error')" />
+            @endif
 
-    @if(session('info'))
-        <div class="mb-4 p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800 leading-relaxed">
-            {{ session('info') }}
+            @if(session('info'))
+                <x-silab-alert type="info" :message="session('info')" />
+            @endif
+
+            @if($errors->any())
+                <x-silab-alert type="error" title="Login Gagal" :message="$errors->first()" />
+            @endif
         </div>
     @endif
 

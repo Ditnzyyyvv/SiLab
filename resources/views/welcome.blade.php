@@ -167,14 +167,13 @@
                         </div>
 
                         @if($errors->any())
-                            <div class="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800">
-                                <p class="font-bold mb-1">Mohon periksa kembali isian formulir Anda:</p>
-                                <ul class="list-disc list-inside space-y-0.5">
+                            <x-silab-alert type="error" title="Mohon periksa kembali isian formulir Anda" class="mb-5">
+                                <ul class="list-disc list-inside space-y-0.5 mt-1">
                                     @foreach($errors->all() as $error)
                                         <li>{{ $error }}</li>
                                     @endforeach
                                 </ul>
-                            </div>
+                            </x-silab-alert>
                         @endif
 
                         <form method="POST" action="{{ route('lapor.store-public') }}" enctype="multipart/form-data" class="space-y-4">
