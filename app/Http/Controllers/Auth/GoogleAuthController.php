@@ -62,7 +62,7 @@ class GoogleAuthController extends Controller
             if (empty($user->google_id)) {
                 $updates['google_id'] = $googleUser->getId();
             }
-            if ($googleUser->getAvatar()) {
+            if ($googleUser->getAvatar() && ! $user->hasLocalAvatar()) {
                 $updates['avatar'] = $googleUser->getAvatar();
             }
             if (! empty($updates)) {

@@ -10,10 +10,10 @@
 
     <div class="space-y-6">
         <!-- Welcome Card -->
-        <div class="bg-gradient-to-r from-indigo-700 to-indigo-900 rounded-2xl p-6 text-white shadow-lg shadow-indigo-900/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex flex-col gap-4 p-6 text-white bg-indigo-700 shadow-lg rounded-2xl shadow-indigo-900/10 md:flex-row md:items-center md:justify-between">
             <div>
-                <h2 class="text-2xl font-bold tracking-tight">Selamat Datang, {{ Auth::user()->nama ?? Auth::user()->name }}! 👋</h2>
-                <p class="text-indigo-200 mt-1 text-sm max-w-xl">
+                <h2 class="text-2xl font-bold tracking-tight">Selamat Datang, {{ Auth::user()->nama ?? Auth::user()->name }}!</h2>
+                <p class="max-w-xl mt-1 text-sm text-indigo-200">
                     Sistem SiLab siap digunakan untuk pemantauan inventaris lab sekolah, validasi tiket pengaduan, dan disposisi tugas teknisi.
                 </p>
             </div>
@@ -25,15 +25,15 @@
         </div>
 
         <!-- Metric Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <!-- Total Aset -->
-            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs">
+            <div class="p-5 bg-white border shadow-xs rounded-xl border-slate-200">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Aset</p>
-                        <p class="text-2xl font-bold text-slate-900 mt-1">{{ $totalAset }}</p>
+                        <p class="text-xs font-semibold tracking-wider uppercase text-slate-500">Total Aset</p>
+                        <p class="mt-1 text-2xl font-bold text-slate-900">{{ $totalAset }}</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <div class="flex items-center justify-center w-12 h-12 text-indigo-600 rounded-xl bg-indigo-50">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
                         </svg>
@@ -45,31 +45,31 @@
             </div>
 
             <!-- Tiket Menunggu Validasi -->
-            <a href="{{ route('admin.tikets.index', ['status' => 'Pending']) }}" class="bg-white rounded-xl p-5 border border-amber-200 bg-amber-50/10 shadow-xs hover:border-amber-400 transition-colors block">
+            <a href="{{ route('admin.tikets.index', ['status' => 'Pending']) }}" class="block p-5 transition-colors bg-white border shadow-xs rounded-xl border-amber-200 bg-amber-50/10 hover:border-amber-400">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Tiket Pending</p>
-                        <p class="text-2xl font-bold text-amber-700 mt-1">{{ $pendingTiketCount }}</p>
+                        <p class="text-xs font-semibold tracking-wider uppercase text-amber-600">Tiket Pending</p>
+                        <p class="mt-1 text-2xl font-bold text-amber-700">{{ $pendingTiketCount }}</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-amber-50 text-amber-600">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                 </div>
-                <div class="mt-3 text-xs text-amber-700 font-medium">
+                <div class="mt-3 text-xs font-medium text-amber-700">
                     Perlu divalidasi & didisposisikan
                 </div>
             </a>
 
             <!-- Sedang Ditangani -->
-            <a href="{{ route('admin.tikets.index', ['status' => 'Diproses']) }}" class="bg-white rounded-xl p-5 border border-blue-200 bg-blue-50/10 shadow-xs hover:border-blue-400 transition-colors block">
+            <a href="{{ route('admin.tikets.index', ['status' => 'Diproses']) }}" class="block p-5 transition-colors bg-white border border-blue-200 shadow-xs rounded-xl bg-blue-50/10 hover:border-blue-400">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Sedang Ditangani</p>
-                        <p class="text-2xl font-bold text-blue-700 mt-1">{{ $diprosesTiketCount }}</p>
+                        <p class="text-xs font-semibold tracking-wider text-blue-600 uppercase">Sedang Ditangani</p>
+                        <p class="mt-1 text-2xl font-bold text-blue-700">{{ $diprosesTiketCount }}</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <div class="flex items-center justify-center w-12 h-12 text-blue-600 rounded-xl bg-blue-50">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
@@ -81,13 +81,13 @@
             </a>
 
             <!-- Selesai Diperbaiki -->
-            <a href="{{ route('admin.tikets.index', ['status' => 'Selesai']) }}" class="bg-white rounded-xl p-5 border border-emerald-200 bg-emerald-50/10 shadow-xs hover:border-emerald-400 transition-colors block">
+            <a href="{{ route('admin.tikets.index', ['status' => 'Selesai']) }}" class="block p-5 transition-colors bg-white border shadow-xs rounded-xl border-emerald-200 bg-emerald-50/10 hover:border-emerald-400">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Tiket Selesai</p>
-                        <p class="text-2xl font-bold text-emerald-700 mt-1">{{ $selesaiTiketCount }}</p>
+                        <p class="text-xs font-semibold tracking-wider uppercase text-emerald-600">Tiket Selesai</p>
+                        <p class="mt-1 text-2xl font-bold text-emerald-700">{{ $selesaiTiketCount }}</p>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600">
                         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -100,9 +100,9 @@
         </div>
 
         <!-- SECTION: CHART.JS ANALYTICS (FR-25) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <!-- Chart 1: Tren Bulanan Tiket Masuk vs Selesai -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+            <div class="p-5 bg-white border shadow-xs rounded-xl border-slate-200">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Grafik Tiket Masuk dan Selesai</h3>
@@ -110,13 +110,13 @@
                     </div>
                     <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Bulanan</span>
                 </div>
-                <div class="mt-4 relative h-64">
+                <div class="relative h-64 mt-4">
                     <canvas id="monthlyTrendChart"></canvas>
                 </div>
             </div>
 
             <!-- Chart 2: Kondisi Fisik Aset -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+            <div class="p-5 bg-white border shadow-xs rounded-xl border-slate-200">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Distribusi Kondisi Aset</h3>
@@ -124,13 +124,13 @@
                     </div>
                     <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">{{ $totalAset }} Aset</span>
                 </div>
-                <div class="mt-4 relative h-64 flex items-center justify-center">
+                <div class="relative flex items-center justify-center h-64 mt-4">
                     <canvas id="kondisiAsetChart"></canvas>
                 </div>
             </div>
 
             <!-- Chart 3: Proporsi Tiket Berdasarkan Status -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+            <div class="p-5 bg-white border shadow-xs rounded-xl border-slate-200">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Komposisi Status Tiket</h3>
@@ -138,13 +138,13 @@
                     </div>
                     <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Semua Waktu</span>
                 </div>
-                <div class="mt-4 relative h-64 flex items-center justify-center">
+                <div class="relative flex items-center justify-center h-64 mt-4">
                     <canvas id="statusTiketChart"></canvas>
                 </div>
             </div>
 
             <!-- Widget: Beban Kerja per Teknisi (FR-25) -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5">
+            <div class="p-5 bg-white border shadow-xs rounded-xl border-slate-200">
                 <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Beban Kerja Teknisi (FR-25)</h3>
@@ -158,18 +158,22 @@
                             $totalTugasTek = $tek->aktif_count + $tek->selesai_count;
                             $pctAktif = $totalTugasTek > 0 ? round(($tek->aktif_count / $totalTugasTek) * 100) : 0;
                         @endphp
-                        <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+                        <div class="p-3 border rounded-lg bg-slate-50 border-slate-100">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center space-x-2">
-                                    <div class="w-7 h-7 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold">
-                                        {{ strtoupper(substr($tek->nama, 0, 1)) }}
-                                    </div>
+                                    @if($tek->avatar_url)
+                                        <img src="{{ $tek->avatar_url }}" alt="{{ $tek->nama }}" class="w-7 h-7 rounded-full object-cover border border-slate-200" referrerpolicy="no-referrer" />
+                                    @else
+                                        <div class="flex items-center justify-center text-xs font-bold text-white rounded-full w-7 h-7 bg-slate-800">
+                                            {{ strtoupper(substr($tek->nama, 0, 1)) }}
+                                        </div>
+                                    @endif
                                     <span class="text-xs font-bold text-slate-900">{{ $tek->nama }}</span>
                                 </div>
                                 <div class="flex items-center space-x-3 text-xs">
-                                    <span class="text-blue-700 font-semibold">{{ $tek->aktif_count }} Aktif</span>
+                                    <span class="font-semibold text-blue-700">{{ $tek->aktif_count }} Aktif</span>
                                     <span class="text-slate-300">•</span>
-                                    <span class="text-emerald-700 font-semibold">{{ $tek->selesai_count }} Selesai</span>
+                                    <span class="font-semibold text-emerald-700">{{ $tek->selesai_count }} Selesai</span>
                                 </div>
                             </div>
                             <!-- Bar Progres Beban Kerja -->
@@ -179,7 +183,7 @@
                             </div>
                         </div>
                     @empty
-                        <p class="text-xs text-slate-400 italic">Belum ada akun teknisi yang terdaftar.</p>
+                        <p class="text-xs italic text-slate-400">Belum ada akun teknisi yang terdaftar.</p>
                     @endforelse
                 </div>
             </div>
@@ -187,8 +191,8 @@
 
         <!-- SECTION: TIKET PRIORITAS TINGGI YANG BELUM SELESAI (FR-25) -->
         @if($tiketPrioritasTinggi->isNotEmpty())
-            <div class="bg-white rounded-xl border border-rose-200 shadow-xs overflow-hidden">
-                <div class="p-4 bg-rose-50/70 border-b border-rose-100 flex items-center justify-between">
+            <div class="overflow-hidden bg-white border shadow-xs rounded-xl border-rose-200">
+                <div class="flex items-center justify-between p-4 border-b bg-rose-50/70 border-rose-100">
                     <div class="flex items-center space-x-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
                         <h3 class="text-sm font-bold text-rose-900">Perhatian: Tiket Prioritas Tinggi Belum Selesai (FR-25)</h3>
@@ -199,10 +203,10 @@
                 </div>
                 <div class="divide-y divide-rose-100">
                     @foreach($tiketPrioritasTinggi as $hiTiket)
-                        <div class="p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 hover:bg-rose-50/20 transition-colors">
+                        <div class="flex flex-col gap-3 p-4 transition-colors sm:flex-row sm:items-center sm:justify-between hover:bg-rose-50/20">
                             <div class="space-y-1">
                                 <div class="flex items-center space-x-2">
-                                    <a href="{{ route('admin.tikets.show', $hiTiket) }}" class="font-mono font-bold text-xs text-rose-700 hover:underline">
+                                    <a href="{{ route('admin.tikets.show', $hiTiket) }}" class="font-mono text-xs font-bold text-rose-700 hover:underline">
                                         {{ $hiTiket->nomor_tiket }}
                                     </a>
                                     <span class="text-xs text-slate-400">•</span>
@@ -227,10 +231,10 @@
         @endif
 
         <!-- SECTION: AKTIVITAS TERBARU (Tiket & Aset) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <!-- Recent Tickets Table -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-                <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="overflow-hidden bg-white border shadow-xs rounded-xl border-slate-200">
+                <div class="flex items-center justify-between p-5 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Tiket Pengaduan Terbaru</h3>
                         <p class="text-xs text-slate-500">Antrean laporan masuk dari tamu maupun member</p>
@@ -240,8 +244,8 @@
                     </a>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-700">
-                        <thead class="bg-slate-50 border-b border-slate-100 text-xs uppercase font-semibold text-slate-500">
+                    <table class="w-full text-sm text-left text-slate-700">
+                        <thead class="text-xs font-semibold uppercase border-b bg-slate-50 border-slate-100 text-slate-500">
                             <tr>
                                 <th class="px-5 py-3">Tiket</th>
                                 <th class="px-5 py-3">Pelapor</th>
@@ -251,9 +255,9 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse($recentTikets as $t)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
+                                <tr class="transition-colors hover:bg-slate-50/70">
                                     <td class="px-5 py-3">
-                                        <a href="{{ route('admin.tikets.show', $t) }}" class="font-mono font-bold text-indigo-600 hover:underline text-xs">
+                                        <a href="{{ route('admin.tikets.show', $t) }}" class="font-mono text-xs font-bold text-indigo-600 hover:underline">
                                             {{ $t->nomor_tiket }}
                                         </a>
                                         <div class="text-[11px] text-slate-500 truncate max-w-[160px]">{{ $t->aset->nama }}</div>
@@ -286,7 +290,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-5 py-6 text-center text-slate-400 text-xs">
+                                    <td colspan="4" class="px-5 py-6 text-xs text-center text-slate-400">
                                         Belum ada tiket pengaduan masuk.
                                     </td>
                                 </tr>
@@ -297,8 +301,8 @@
             </div>
 
             <!-- Recent Assets Table -->
-            <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-                <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+            <div class="overflow-hidden bg-white border shadow-xs rounded-xl border-slate-200">
+                <div class="flex items-center justify-between p-5 border-b border-slate-100">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Perangkat Aset Terbaru</h3>
                         <p class="text-xs text-slate-500">Master data aset laboratorium sekolah</p>
@@ -308,8 +312,8 @@
                     </a>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm text-slate-700">
-                        <thead class="bg-slate-50 border-b border-slate-100 text-xs uppercase font-semibold text-slate-500">
+                    <table class="w-full text-sm text-left text-slate-700">
+                        <thead class="text-xs font-semibold uppercase border-b bg-slate-50 border-slate-100 text-slate-500">
                             <tr>
                                 <th class="px-5 py-3">Kode Aset</th>
                                 <th class="px-5 py-3">Nama Perangkat</th>
@@ -319,14 +323,14 @@
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse($recentAsets as $item)
-                                <tr class="hover:bg-slate-50/70 transition-colors">
-                                    <td class="px-5 py-3 font-mono font-bold text-indigo-600 text-xs">
+                                <tr class="transition-colors hover:bg-slate-50/70">
+                                    <td class="px-5 py-3 font-mono text-xs font-bold text-indigo-600">
                                         <a href="{{ route('admin.asets.show', $item) }}" class="hover:underline">
                                             {{ $item->kode_aset }}
                                         </a>
                                     </td>
                                     <td class="px-5 py-3">
-                                        <div class="font-medium text-slate-900 text-xs">{{ $item->nama }}</div>
+                                        <div class="text-xs font-medium text-slate-900">{{ $item->nama }}</div>
                                         <div class="text-[10px] text-slate-400">{{ $item->lab->nama }}</div>
                                     </td>
                                     <td class="px-5 py-3">
@@ -338,14 +342,14 @@
                                         </span>
                                     </td>
                                     <td class="px-5 py-3 text-right">
-                                        <a href="{{ route('admin.asets.print-qr', $item) }}" target="_blank" class="inline-flex items-center px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded">
+                                        <a href="{{ route('admin.asets.print-qr', $item) }}" target="_blank" class="inline-flex items-center px-2 py-1 text-xs font-medium rounded bg-slate-100 hover:bg-slate-200 text-slate-700">
                                             🖨️ QR
                                         </a>
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="px-5 py-6 text-center text-slate-400 text-xs">
+                                    <td colspan="4" class="px-5 py-6 text-xs text-center text-slate-400">
                                         Belum ada aset terdaftar.
                                     </td>
                                 </tr>

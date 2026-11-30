@@ -11,8 +11,8 @@
 
     <!-- Connected Google Account Badge -->
     <div class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
-        @if($user->avatar)
-            <img src="{{ $user->avatar }}" alt="{{ $user->email }}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0" referrerpolicy="no-referrer" />
+        @if($user->avatar_url)
+            <img src="{{ $user->avatar_url }}" alt="{{ $user->email }}" class="w-10 h-10 rounded-full object-cover border border-slate-200 shrink-0" referrerpolicy="no-referrer" />
         @else
             <div class="w-10 h-10 rounded-full bg-blue-100 text-[#3B49DF] font-bold text-sm flex items-center justify-center shrink-0">
                 {{ strtoupper(substr($user->email, 0, 2)) }}

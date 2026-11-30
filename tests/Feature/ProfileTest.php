@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -95,5 +97,68 @@ class ProfileTest extends TestCase
             ->assertRedirect('/profile');
 
         $this->assertNotNull($user->fresh());
+    }
+
+    public function test_user_can_upload_replace_and_remove_profile_avatar_from_gallery(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+
+        // 1. Unggah foto profil pertama dari galeri
+        $photo1 = UploadedFile::fake()->image('wajah1.jpg', 400, 400);
+        $this->actingAs($user)->patch('/profile', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => $photo1,
+        ])->assertSessionHasNoErrors()->assertRedirect('/profile');
+
+        $user->refresh();
+        $firstPath = $user->avatar;
+        $this->assertNotNull($firstPath);
+        $this->assertTrue($user->hasLocalAvatar());
+        $this->assertStringContainsString('storage/' . $firstPath, $user->avatar_url);
+        Storage::disk('public')->assertExists($firstPath);
+
+        // 2. Ganti foto profil baru -> foto lama otomatis terhapus
+        $photo2 = UploadedFile::fake()->image('wajah2.png', 400, 400);
+        $this->actingAs($user)->patch('/profile', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => $photo2,
+        ])->assertSessionHasNoErrors()->assertRedirect('/profile');
+
+        $user->refresh();
+        $secondPath = $user->avatar;
+        $this->assertNotEquals($firstPath, $secondPath);
+        Storage::disk('public')->assertMissing($firstPath);
+        Storage::disk('public')->assertExists($secondPath);
+
+        // 3. Hapus foto profil
+        $this->actingAs($user)->patch('/profile', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'hapus_avatar' => 1,
+        ])->assertSessionHasNoErrors()->assertRedirect('/profile');
+
+        $user->refresh();
+        $this->assertNull($user->avatar);
+        $this->assertNull($user->avatar_url);
+        Storage::disk('public')->assertMissing($secondPath);
+    }
+
+    public function test_profile_avatar_rejects_non_image_files(): void
+    {
+        Storage::fake('public');
+        $user = User::factory()->create();
+
+        $fakePdf = UploadedFile::fake()->create('dokumen.pdf', 100, 'application/pdf');
+        $response = $this->actingAs($user)->from('/profile')->patch('/profile', [
+            'name' => $user->name,
+            'email' => $user->email,
+            'avatar' => $fakePdf,
+        ]);
+
+        $response->assertSessionHasErrors('avatar')->assertRedirect('/profile');
+        $this->assertNull($user->fresh()->avatar);
     }
 }

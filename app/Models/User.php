@@ -66,4 +66,30 @@ class User extends Authenticatable
     {
         return $this->hasMany(Tiket::class, 'teknisi_id');
     }
+
+    /**
+     * URL foto profil (mendukung foto unggahan galeri lokal maupun URL avatar Google).
+     */
+    public function getAvatarUrlAttribute(): ?string
+    {
+        if (empty($this->avatar)) {
+            return null;
+        }
+
+        if (str_starts_with($this->avatar, 'http://') || str_starts_with($this->avatar, 'https://')) {
+            return $this->avatar;
+        }
+
+        return asset('storage/' . $this->avatar);
+    }
+
+    /**
+     * Cek apakah avatar tersimpan di storage lokal (bukan URL eksternal Google).
+     */
+    public function hasLocalAvatar(): bool
+    {
+        return ! empty($this->avatar)
+            && ! str_starts_with($this->avatar, 'http://')
+            && ! str_starts_with($this->avatar, 'https://');
+    }
 }

@@ -108,9 +108,13 @@
                             <tr class="hover:bg-slate-50/70 transition-colors">
                                 <td class="px-5 py-3.5">
                                     <div class="flex items-center space-x-3">
-                                        <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-700 shrink-0">
-                                            {{ strtoupper(substr($item->nama, 0, 2)) }}
-                                        </div>
+                                        @if($item->avatar_url)
+                                            <img src="{{ $item->avatar_url }}" alt="{{ $item->nama }}" class="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0" referrerpolicy="no-referrer" />
+                                        @else
+                                            <div class="w-9 h-9 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-700 shrink-0">
+                                                {{ strtoupper(substr($item->nama, 0, 2)) }}
+                                            </div>
+                                        @endif
                                         <div>
                                             <div class="font-semibold text-slate-900">
                                                 {{ $item->nama }}

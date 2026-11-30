@@ -1,11 +1,11 @@
 <section>
     <header>
         <h2 class="text-base font-bold text-slate-900">
-            Informasi Profil
+            Informasi Profil & Foto Wajah
         </h2>
 
         <p class="mt-1 text-xs text-slate-500">
-            Perbarui nama lengkap, nomor HP/WhatsApp, dan alamat email akun Anda.
+            Pasang foto profil dari galeri perangkat Anda serta perbarui nama lengkap, kelas/jabatan, nomor HP, dan alamat email.
         </p>
     </header>
 
@@ -13,9 +13,99 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-5 space-y-4">
+    <form
+        method="post"
+        action="{{ route('profile.update') }}"
+        enctype="multipart/form-data"
+        class="mt-5 space-y-5"
+        x-data="{
+            previewUrl: @js($user->avatar_url),
+            removeAvatar: false,
+            fileName: '',
+            onFileChange(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                this.removeAvatar = false;
+                this.fileName = file.name;
+                this.previewUrl = URL.createObjectURL(file);
+            },
+            clearPhoto() {
+                this.previewUrl = null;
+                this.removeAvatar = true;
+                this.fileName = '';
+                if (this.$refs.avatarInput) {
+                    this.$refs.avatarInput.value = '';
+                }
+            }
+        }"
+    >
         @csrf
         @method('patch')
+        <input type="hidden" name="hapus_avatar" :value="removeAvatar ? 1 : 0">
+
+        <!-- Foto Profil dari Galeri -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="relative shrink-0">
+                <template x-if="previewUrl">
+                    <img
+                        :src="previewUrl"
+                        alt="Foto Profil {{ $user->name }}"
+                        class="w-20 h-20 rounded-full object-cover border-2 border-white ring-2 ring-indigo-500/30 shadow-sm"
+                        referrerpolicy="no-referrer"
+                    />
+                </template>
+                <template x-if="!previewUrl">
+                    <div class="w-20 h-20 rounded-full bg-indigo-100 text-indigo-700 font-extrabold text-xl flex items-center justify-center border-2 border-white ring-2 ring-indigo-200 shadow-sm">
+                        {{ strtoupper(substr($user->name ?: $user->email, 0, 2)) }}
+                    </div>
+                </template>
+            </div>
+
+            <div class="flex-1 space-y-2">
+                <div>
+                    <p class="text-xs font-bold text-slate-900">Foto Profil (Galeri / Kamera)</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">
+                        Gunakan foto wajah yang jelas agar mudah dikenali Admin, Teknisi, dan pengguna lab. Format JPG, PNG, atau WebP (maks. 2 MB).
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                    <input
+                        x-ref="avatarInput"
+                        id="avatar"
+                        name="avatar"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        class="hidden"
+                        @change="onFileChange($event)"
+                    />
+                    <button
+                        type="button"
+                        @click="$refs.avatarInput.click()"
+                        class="inline-flex items-center px-3.5 py-1.5 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold rounded-lg shadow-xs transition-colors"
+                    >
+                        <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Pilih dari Galeri
+                    </button>
+
+                    <button
+                        type="button"
+                        x-show="previewUrl"
+                        @click="clearPhoto()"
+                        style="display: none;"
+                        class="inline-flex items-center px-3 py-1.5 bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-semibold rounded-lg transition-colors"
+                    >
+                        Hapus Foto
+                    </button>
+
+                    <span x-show="fileName" x-text="fileName" class="text-[11px] font-medium text-emerald-700 truncate max-w-[180px]" style="display: none;"></span>
+                </div>
+
+                <x-input-error class="mt-1" :messages="$errors->get('avatar')" />
+            </div>
+        </div>
 
         <div>
             <x-input-label for="name" value="Nama Lengkap" />

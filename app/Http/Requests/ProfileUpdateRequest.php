@@ -20,6 +20,8 @@ class ProfileUpdateRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'kelas_jabatan' => ['nullable', 'string', 'max:100'],
             'no_hp' => ['nullable', 'string', 'max:20'],
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'hapus_avatar' => ['nullable', 'boolean'],
             'email' => [
                 'required',
                 'string',
@@ -28,6 +30,15 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'avatar.image' => 'Foto profil harus berupa berkas gambar yang valid.',
+            'avatar.mimes' => 'Format foto profil harus JPG, PNG, atau WebP.',
+            'avatar.max' => 'Ukuran foto profil maksimal 2 MB.',
         ];
     }
 }

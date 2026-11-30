@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -27,13 +28,37 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $user = $request->user();
+        $validated = $request->validated();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user->fill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'kelas_jabatan' => $validated['kelas_jabatan'] ?? $user->kelas_jabatan,
+            'no_hp' => $validated['no_hp'] ?? $user->no_hp,
+        ]);
+
+        // Hapus foto profil jika pengguna memilih hapus foto
+        if ($request->boolean('hapus_avatar')) {
+            if ($user->hasLocalAvatar() && Storage::disk('public')->exists($user->avatar)) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $user->avatar = null;
         }
 
-        $request->user()->save();
+        // Unggah foto profil baru dari galeri
+        if ($request->hasFile('avatar')) {
+            if ($user->hasLocalAvatar() && Storage::disk('public')->exists($user->avatar)) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        }
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -53,6 +78,10 @@ class ProfileController extends Controller
         if ($user->role === 'admin' && User::where('role', 'admin')->count() <= 1) {
             return Redirect::route('profile.edit')
                 ->with('error', 'Akun Administrator terakhir tidak dapat dihapus demi menjaga akses pengelolaan sistem.');
+        }
+
+        if ($user->hasLocalAvatar() && Storage::disk('public')->exists($user->avatar)) {
+            Storage::disk('public')->delete($user->avatar);
         }
 
         Auth::logout();

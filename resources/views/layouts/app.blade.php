@@ -127,9 +127,16 @@
                             </div>
 
                             <!-- User Info -->
-                            <div class="hidden sm:flex sm:items-center sm:space-x-3 border-l border-slate-200 pl-4">
-                                <span class="text-sm font-medium text-slate-700">{{ Auth::user()->nama ?? Auth::user()->name }}</span>
-                            </div>
+                            <a href="{{ route('profile.edit') }}" class="hidden sm:flex sm:items-center sm:space-x-2.5 border-l border-slate-200 pl-4 group">
+                                @if(Auth::user()->avatar_url)
+                                    <img src="{{ Auth::user()->avatar_url }}" alt="{{ Auth::user()->nama ?? Auth::user()->name }}" class="w-8 h-8 rounded-full object-cover border border-slate-200 group-hover:ring-2 group-hover:ring-indigo-500/30 transition-all" referrerpolicy="no-referrer" />
+                                @else
+                                    <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold flex items-center justify-center border border-indigo-200">
+                                        {{ strtoupper(substr(Auth::user()->nama ?? Auth::user()->name, 0, 2)) }}
+                                    </div>
+                                @endif
+                                <span class="text-sm font-medium text-slate-700 group-hover:text-indigo-600 transition-colors">{{ Auth::user()->nama ?? Auth::user()->name }}</span>
+                            </a>
                         </div>
                     </div>
                 </header>
