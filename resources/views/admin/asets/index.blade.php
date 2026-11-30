@@ -162,36 +162,30 @@
                                         {{ $aset->kondisi }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-3 text-right space-x-1">
-                                    <!-- Print QR -->
-                                    <a href="{{ route('admin.asets.print-qr', $aset) }}" target="_blank" class="inline-block p-1 text-slate-500 hover:text-slate-900 transition-colors" title="Cetak Stiker QR">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-                                        </svg>
-                                    </a>
-                                    <!-- Detail -->
-                                    <a href="{{ route('admin.asets.show', $aset) }}" class="inline-block p-1 text-slate-500 hover:text-indigo-600 transition-colors" title="Detail Aset">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                                        </svg>
-                                    </a>
-                                    <!-- Edit -->
-                                    <a href="{{ route('admin.asets.edit', $aset) }}" class="inline-block p-1 text-slate-500 hover:text-amber-600 transition-colors" title="Edit Aset">
-                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                        </svg>
-                                    </a>
-                                    <!-- Delete -->
-                                    <form method="POST" action="{{ route('admin.asets.destroy', $aset) }}" class="inline-block" onsubmit="return confirm('Hapus aset {{ $aset->nama }} ({{ $aset->kode_aset }})?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="p-1 text-slate-500 hover:text-rose-600 transition-colors" title="Hapus Aset">
+                                <td class="px-5 py-3 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center justify-end gap-2">
+                                        <!-- Print QR -->
+                                        <a href="{{ route('admin.asets.print-qr', $aset) }}" target="_blank" class="inline-flex items-center justify-center w-[34px] h-[34px] rounded-full bg-slate-100 border border-slate-200 text-slate-600 hover:bg-slate-800 hover:text-white hover:border-slate-800 shadow-xs transition-all shrink-0" title="Cetak Stiker QR">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                                             </svg>
-                                        </button>
-                                    </form>
+                                        </a>
+                                        <!-- Detail -->
+                                        <a href="{{ route('admin.asets.show', $aset) }}" class="inline-flex items-center justify-center w-[34px] h-[34px] rounded-full bg-sky-50 border border-sky-200 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-xs transition-all shrink-0" title="Detail Aset">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                            </svg>
+                                        </a>
+                                        <!-- Edit -->
+                                        <x-action-edit-button :href="route('admin.asets.edit', $aset)" title="Edit Aset" />
+                                        <!-- Delete -->
+                                        <form method="POST" action="{{ route('admin.asets.destroy', $aset) }}" class="inline-flex" onsubmit="return confirm('Hapus aset {{ addslashes($aset->nama) }} ({{ $aset->kode_aset }})?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <x-action-delete-button title="Hapus Aset" />
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty

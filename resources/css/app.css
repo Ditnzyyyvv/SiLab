@@ -309,3 +309,152 @@
 .silab-notif-btn:active {
     transform: scale(0.8);
 }
+
+/*
+ * From Uiverse.io by aaronross1 - https://uiverse.io/aaronross1/kind-bobcat-81
+ * MIT License, Copyright (c) aaronross1
+ * Adapted to SiLab Indigo/Slate theme
+ */
+.silab-edit-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #eef2ff;
+    border: 1px solid #c7d2fe;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.12);
+    cursor: pointer;
+    transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    text-decoration: none !important;
+}
+
+.silab-edit-svgIcon {
+    width: 14px;
+    transition-duration: 0.3s;
+    flex-shrink: 0;
+}
+
+.silab-edit-svgIcon path {
+    fill: #4f46e5;
+    transition: fill 0.3s ease;
+}
+
+.silab-edit-btn:hover {
+    width: 84px;
+    border-radius: 9999px;
+    background-color: #4f46e5;
+    border-color: #4f46e5;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    align-items: center;
+}
+
+.silab-edit-btn:hover .silab-edit-svgIcon {
+    width: 15px;
+    transform: rotate(360deg);
+}
+
+.silab-edit-btn:hover .silab-edit-svgIcon path {
+    fill: #ffffff;
+}
+
+.silab-edit-btn::before {
+    display: none;
+    content: "Edit";
+    color: #ffffff;
+    transition-duration: 0.3s;
+    font-size: 2px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.silab-edit-btn:hover::before {
+    display: block;
+    padding-right: 8px;
+    font-size: 12px;
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.silab-edit-btn:active {
+    transform: scale(0.94);
+}
+
+/*
+ * From Uiverse.io by aaronross1 - https://uiverse.io/aaronross1/swift-seahorse-12
+ * MIT License, Copyright (c) aaronross1, aaronross1, aaronross1
+ * Adapted to SiLab Rose/Slate theme
+ */
+.silab-delete-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #fff1f2;
+    border: 1px solid #fecdd3;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(225, 29, 72, 0.12);
+    cursor: pointer;
+    transition: width 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.silab-delete-svgIcon {
+    width: 13px;
+    transition-duration: 0.3s;
+    flex-shrink: 0;
+}
+
+.silab-delete-svgIcon path {
+    fill: #e11d48;
+    transition: fill 0.3s ease;
+}
+
+.silab-delete-btn:hover {
+    width: 92px;
+    border-radius: 9999px;
+    background-color: #e11d48;
+    border-color: #e11d48;
+    box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28);
+    align-items: center;
+}
+
+.silab-delete-btn:hover .silab-delete-svgIcon {
+    width: 14px;
+    transform: rotate(360deg);
+}
+
+.silab-delete-btn:hover .silab-delete-svgIcon path {
+    fill: #ffffff;
+}
+
+.silab-delete-btn::before {
+    display: none;
+    content: "Hapus";
+    color: #ffffff;
+    transition-duration: 0.3s;
+    font-size: 2px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.silab-delete-btn:hover::before {
+    display: block;
+    padding-right: 8px;
+    font-size: 12px;
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.silab-delete-btn:active {
+    transform: scale(0.94);
+}

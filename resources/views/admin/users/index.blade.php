@@ -166,17 +166,13 @@
                                     @endif
                                 </td>
                                 <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                                    <div class="inline-flex items-center space-x-2">
-                                        <a href="{{ route('admin.users.edit', $item) }}" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg transition-colors">
-                                            Edit
-                                        </a>
+                                    <div class="inline-flex items-center justify-end gap-2">
+                                        <x-action-edit-button :href="route('admin.users.edit', $item)" title="Edit Pengguna" />
                                         @if($item->id !== Auth::id())
-                                            <form action="{{ route('admin.users.destroy', $item) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun {{ addslashes($item->nama) }}?');">
+                                            <form action="{{ route('admin.users.destroy', $item) }}" method="POST" class="inline-flex" onsubmit="return confirm('Apakah Anda yakin ingin menghapus akun {{ addslashes($item->nama) }}?');">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold rounded-lg transition-colors">
-                                                    Hapus
-                                                </button>
+                                                <x-action-delete-button title="Hapus Pengguna" />
                                             </form>
                                         @endif
                                     </div>
