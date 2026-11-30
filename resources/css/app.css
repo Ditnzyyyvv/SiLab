@@ -243,3 +243,69 @@
         transition: none !important;
     }
 }
+
+/*
+ * From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/tricky-bullfrog-41
+ * MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+ */
+.silab-notif-btn {
+    width: 42px;
+    height: 42px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(44, 44, 44);
+    border-radius: 50%;
+    cursor: pointer;
+    transition-duration: 0.3s;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.13);
+    border: none;
+}
+
+.silab-notif-bell {
+    width: 16px;
+}
+
+.silab-notif-bell path {
+    fill: white;
+}
+
+.silab-notif-btn:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+.silab-notif-btn:hover .silab-notif-bell {
+    animation: silabBellRing 0.9s both;
+}
+
+@keyframes silabBellRing {
+    0%,
+    100% {
+        transform-origin: top;
+    }
+
+    15% {
+        transform: rotateZ(10deg);
+    }
+
+    30% {
+        transform: rotateZ(-10deg);
+    }
+
+    45% {
+        transform: rotateZ(5deg);
+    }
+
+    60% {
+        transform: rotateZ(-5deg);
+    }
+
+    75% {
+        transform: rotateZ(2deg);
+    }
+}
+
+.silab-notif-btn:active {
+    transform: scale(0.8);
+}
