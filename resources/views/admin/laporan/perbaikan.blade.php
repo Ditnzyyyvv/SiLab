@@ -1,28 +1,28 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full gap-3">
-            <div>
-                <div class="flex items-center space-x-2">
-                    <a href="{{ route('admin.laporan.index') }}" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center">
-                        <svg class="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        Pusat Laporan
-                    </a>
-                    <span class="text-slate-300">/</span>
-                    <span class="text-xs text-slate-500 font-semibold uppercase tracking-wider">FR-30</span>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="{{ route('admin.laporan.index') }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-colors shrink-0" title="Kembali ke Pusat Laporan">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                </a>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Laporan Pemeliharaan & Perbaikan Aset</h1>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200 uppercase">FR-30</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-0.5">Riwayat penanganan tiket kerusakan, kinerja teknisi, serta rekapitulasi status</p>
                 </div>
-                <h1 class="text-xl font-bold text-slate-900 mt-1">Laporan Pemeliharaan & Perbaikan Aset</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Riwayat penanganan tiket kerusakan, kinerja teknisi, serta rekapitulasi status</p>
             </div>
-            <div class="flex items-center space-x-2">
-                <a href="{{ route('admin.laporan.perbaikan.pdf', request()->query()) }}" class="inline-flex items-center px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="{{ route('admin.laporan.perbaikan.pdf', request()->query()) }}" class="inline-flex items-center px-3.5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors">
                     <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     Unduh PDF
                 </a>
-                <a href="{{ route('admin.laporan.perbaikan.excel', request()->query()) }}" class="inline-flex items-center px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                <a href="{{ route('admin.laporan.perbaikan.excel', request()->query()) }}" class="inline-flex items-center px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors">
                     <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                     </svg>

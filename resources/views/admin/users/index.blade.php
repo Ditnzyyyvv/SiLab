@@ -1,16 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full gap-3">
-            <div>
-                <h1 class="text-xl font-bold text-slate-900">Manajemen Pengguna</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola akun Administrator, Teknisi Laboratorium, dan Member terdaftar</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Manajemen Pengguna</h1>
+                <p class="text-sm text-slate-500 mt-1">Kelola akun Administrator, Teknisi Laboratorium, dan Member terdaftar</p>
             </div>
-            <a href="{{ route('admin.users.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
-                <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                Tambah Pengguna
-            </a>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="{{ route('admin.users.create') }}" class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors">
+                    <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    Tambah Pengguna
+                </a>
+            </div>
         </div>
     </x-slot>
 

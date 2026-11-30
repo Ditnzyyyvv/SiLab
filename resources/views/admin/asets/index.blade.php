@@ -1,18 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full gap-3">
-            <div>
-                <h1 class="text-xl font-bold text-slate-900">Inventaris Aset Laboratorium</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola seluruh perangkat lab, cetak label stiker QR, dan pantau kondisi aset</p>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Inventaris Aset Laboratorium</h1>
+                <p class="text-sm text-slate-500 mt-1">Kelola seluruh perangkat lab, cetak label stiker QR, dan pantau kondisi aset</p>
             </div>
-            <div class="flex items-center space-x-2">
-                <a href="{{ route('admin.asets.print-all-qr', request()->query()) }}" target="_blank" class="inline-flex items-center px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="{{ route('admin.asets.print-all-qr', request()->query()) }}" target="_blank" class="inline-flex items-center px-3.5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors">
                     <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
                     </svg>
                     Cetak Massal QR
                 </a>
-                <a href="{{ route('admin.asets.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors">
+                <a href="{{ route('admin.asets.create') }}" class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors">
                     <svg class="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                     </svg>

@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h1 class="text-xl font-bold text-slate-900">Daftar Tugas Perbaikan Saya</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Pantau dan perbarui status penanganan perbaikan aset laboratorium yang ditugaskan</p>
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Daftar Tugas Perbaikan Saya</h1>
+                <p class="text-sm text-slate-500 mt-1">Pantau dan perbarui status penanganan perbaikan aset laboratorium yang ditugaskan</p>
             </div>
-            <div class="flex items-center space-x-2">
-                <span class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
                     <span class="w-2 h-2 rounded-full bg-blue-500 mr-2 animate-pulse"></span>
                     {{ $statCounts['aktif'] }} Tugas Aktif Sedang Berjalan
                 </span>

@@ -1,19 +1,19 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center justify-between w-full">
-            <div class="flex items-center space-x-2">
-                <a href="{{ route('member.tikets.index') }}" class="text-slate-400 hover:text-slate-600">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="{{ route('member.tikets.index') }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-colors shrink-0" title="Kembali">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                 </a>
-                <div>
-                    <h1 class="text-xl font-bold text-slate-900">Tiket {{ $tiket->nomor_tiket }}</h1>
-                    <p class="text-xs text-slate-500">Timeline progres dan penanganan tiket pengaduan</p>
+                <div class="min-w-0">
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900 font-mono">Tiket {{ $tiket->nomor_tiket }}</h1>
+                    <p class="text-sm text-slate-500 mt-0.5">Timeline progres dan penanganan tiket pengaduan</p>
                 </div>
             </div>
-            <div>
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold
+            <div class="shrink-0">
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold
                     @if($tiket->status === 'Pending') bg-gray-100 text-gray-700 border border-gray-300
                     @elseif($tiket->status === 'Diproses') bg-blue-100 text-blue-800 border border-blue-200
                     @elseif($tiket->status === 'Menunggu Komponen/Sparepart') bg-yellow-100 text-yellow-800 border border-yellow-200

@@ -1,15 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex items-center space-x-3">
-                <a href="{{ route('admin.tikets.index') }}" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="{{ route('admin.tikets.index') }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-colors shrink-0" title="Kembali">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                 </a>
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <h1 class="text-xl font-bold font-mono text-slate-900">{{ $tiket->nomor_tiket }}</h1>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-2xl font-bold font-mono tracking-tight text-slate-900">{{ $tiket->nomor_tiket }}</h1>
                         @php
                             $badgeClasses = match($tiket->status) {
                                 'Pending' => 'bg-amber-100 text-amber-800 border-amber-200',
@@ -25,24 +25,24 @@
                             {{ $tiket->status }}
                         </span>
                         @if($tiket->prioritas)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold {{ $tiket->prioritas === 'Tinggi' ? 'bg-rose-100 text-rose-800' : ($tiket->prioritas === 'Sedang' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700') }}">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $tiket->prioritas === 'Tinggi' ? 'bg-rose-100 text-rose-800' : ($tiket->prioritas === 'Sedang' ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700') }}">
                                 Prioritas: {{ $tiket->prioritas }}
                             </span>
                         @endif
                     </div>
-                    <p class="text-xs text-slate-500 mt-0.5">
+                    <p class="text-sm text-slate-500 mt-0.5">
                         Dibuat pada {{ $tiket->created_at->isoFormat('dddd, D MMMM Y • HH:mm') }} WIB
                     </p>
                 </div>
             </div>
 
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center gap-2 shrink-0">
                 @if($tiket->isGuest())
-                    <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200">
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-200">
                         Pelapor Tamu (QR Scan Tanpa Login)
                     </span>
                 @else
-                    <span class="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
                         Pelapor Member Terdaftar
                     </span>
                 @endif

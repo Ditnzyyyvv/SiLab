@@ -1,8 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <h1 class="text-xl font-bold text-slate-900">Pengaturan Profil Akun</h1>
-            <p class="text-xs text-slate-500 mt-0.5">Kelola informasi pribadi, nomor kontak, dan keamanan kata sandi akun Anda</p>
+        <div class="min-w-0">
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Pengaturan Profil Akun</h1>
+            <p class="text-sm text-slate-500 mt-1">Kelola foto profil, informasi pribadi, nomor kontak, dan keamanan kata sandi akun Anda</p>
         </div>
     </x-slot>
 

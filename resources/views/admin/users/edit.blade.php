@@ -1,10 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <div>
-            <a href="{{ route('admin.users.index') }}" class="text-xs text-indigo-600 hover:text-indigo-800 font-medium inline-flex items-center">
-                ← Kembali ke Manajemen Pengguna
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-colors shrink-0" title="Kembali">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
             </a>
-            <h1 class="text-xl font-bold text-slate-900 mt-1">Edit Pengguna: {{ $user->nama }}</h1>
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900 truncate">Edit Pengguna: {{ $user->nama }}</h1>
+                <p class="text-sm text-slate-500 mt-0.5">Perbarui identitas, peran akses, atau reset kata sandi pengguna</p>
+            </div>
         </div>
     </x-slot>
 

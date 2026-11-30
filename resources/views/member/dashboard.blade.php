@@ -1,10 +1,15 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center space-x-2">
-            <h1 class="text-xl font-bold text-slate-900">Dashboard Member</h1>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
-                Member
-            </span>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2.5">
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Dashboard Member</h1>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        Member
+                    </span>
+                </div>
+                <p class="text-sm text-slate-500 mt-1">Ringkasan laporan kerusakan dan status tindak lanjut tiket Anda</p>
+            </div>
         </div>
     </x-slot>
 

@@ -1,12 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center space-x-2">
-            <a href="{{ route('admin.asets.show', $aset) }}" class="text-slate-400 hover:text-slate-600">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.asets.show', $aset) }}" class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-xs transition-colors shrink-0" title="Kembali">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                 </svg>
             </a>
-            <h1 class="text-xl font-bold text-slate-900">Ubah Data Aset: {{ $aset->kode_aset }}</h1>
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Ubah Data Aset</h1>
+                    <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">{{ $aset->kode_aset }}</span>
+                </div>
+                <p class="text-sm text-slate-500 mt-0.5">Perbarui informasi detail, lokasi lab, kondisi, atau foto perangkat</p>
+            </div>
         </div>
     </x-slot>
 

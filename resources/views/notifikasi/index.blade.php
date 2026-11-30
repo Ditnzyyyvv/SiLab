@@ -1,14 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h1 class="text-xl font-bold text-slate-900">Notifikasi Dalam Aplikasi</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Pemberitahuan perubahan status tiket, disposisi perbaikan, dan aktivitas lab</p>
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Notifikasi Dalam Aplikasi</h1>
+                <p class="text-sm text-slate-500 mt-1">Pemberitahuan perubahan status tiket, disposisi perbaikan, dan aktivitas lab</p>
             </div>
             @if($unreadCount > 0)
-                <form action="{{ route('notifikasi.mark-all-read') }}" method="POST">
+                <form action="{{ route('notifikasi.mark-all-read') }}" method="POST" class="shrink-0">
                     @csrf
-                    <button type="submit" class="inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 transition-colors">
+                    <button type="submit" class="inline-flex items-center px-4 py-2.5 text-xs font-semibold rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors">
                         ✓ Tandai Semua Dibaca ({{ $unreadCount }})
                     </button>
                 </form>

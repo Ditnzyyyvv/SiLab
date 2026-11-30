@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h1 class="text-xl font-bold text-slate-900">Validasi & Disposisi Tiket Pengaduan</h1>
-                <p class="text-xs text-slate-500 mt-0.5">Kelola tiket kerusakan aset baik dari pelapor tamu via QR Code maupun member lab</p>
+            <div class="min-w-0">
+                <h1 class="text-2xl font-bold tracking-tight text-slate-900">Validasi & Disposisi Tiket Pengaduan</h1>
+                <p class="text-sm text-slate-500 mt-1">Kelola tiket kerusakan aset baik dari pelapor tamu via QR Code maupun member lab</p>
             </div>
-            <div class="flex items-center space-x-2">
-                <span class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <span class="inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
                     <span class="w-2 h-2 rounded-full bg-indigo-500 mr-2 animate-pulse"></span>
                     {{ $statCounts['pending'] }} Tiket Menunggu Validasi
                 </span>
