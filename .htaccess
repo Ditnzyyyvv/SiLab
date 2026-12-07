@@ -1,0 +1,32 @@
+# ==============================================================================
+# SiLab — Root .htaccess untuk Shared Hosting (InfinityFree / Apache /htdocs/)
+# ==============================================================================
+# Arahkan seluruh permintaan web ke folder /public secara otomatis tanpa
+# menampilkan "/public" pada URL, serta blokir akses langsung ke berkas sensitif.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Blokir akses langsung ke berkas konfigurasi & folder internal Laravel
+    # (Cat: /storage/avatars, /storage/asets, dll tetap lewat Laravel route secara aman)
+    RewriteRule ^(\.env|\.env\..*|\.git.*|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|README\.md|.*\.sql)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|vendor)(/.*)?$ - [F,L,NC]
+    RewriteRule ^storage/(app|framework|logs)(/.*)?$ - [F,L,NC]
+
+    # 2. Arahkan semua permintaan ke folder /public
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Lapisan proteksi tambahan bila mod_rewrite tidak menangani berkas tersembunyi
+<FilesMatch "^\.(env|htaccess|git)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

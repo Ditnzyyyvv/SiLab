@@ -16,6 +16,19 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicLaporController::class, 'home'])->name('home');
 
+// Fallback penyajian berkas storage publik untuk shared hosting tanpa symlink (InfinityFree)
+Route::get('/storage/{path}', function (string $path) {
+    $normalized = ltrim(str_replace('\\', '/', $path), '/');
+    abort_if($normalized === '' || str_contains($normalized, '..') || str_contains($normalized, "\0"), 404);
+
+    $disk = \Illuminate\Support\Facades\Storage::disk('public');
+    abort_unless($disk->exists($normalized), 404);
+
+    return $disk->response($normalized, null, [
+        'Cache-Control' => 'public, max-age=31536000',
+    ]);
+})->where('path', '.*')->name('storage.public');
+
 // Alur 1: Lapor Cepat Kerusakan Tanpa Login (Beranda & Scan QR - FR-13)
 Route::middleware(['throttle:30,1'])->group(function () {
     Route::post('/lapor', [PublicLaporController::class, 'storePublic'])->name('lapor.store-public');
