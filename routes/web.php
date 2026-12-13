@@ -21,10 +21,34 @@ Route::get('/storage/{path}', function (string $path) {
     $normalized = ltrim(str_replace('\\', '/', $path), '/');
     abort_if($normalized === '' || str_contains($normalized, '..') || str_contains($normalized, "\0"), 404);
 
-    $disk = \Illuminate\Support\Facades\Storage::disk('public');
-    abort_unless($disk->exists($normalized), 404);
+    $candidates = [
+        public_path('storage/' . $normalized),
+        storage_path('app/public/' . $normalized),
+    ];
 
-    return $disk->response($normalized, null, [
+    $fullPath = null;
+    foreach ($candidates as $candidate) {
+        if (is_file($candidate) && is_readable($candidate)) {
+            $fullPath = $candidate;
+            break;
+        }
+    }
+
+    abort_if($fullPath === null, 404);
+
+    $ext = strtolower(pathinfo($fullPath, PATHINFO_EXTENSION));
+    $mime = match ($ext) {
+        'jpg', 'jpeg' => 'image/jpeg',
+        'png' => 'image/png',
+        'gif' => 'image/gif',
+        'webp' => 'image/webp',
+        'svg' => 'image/svg+xml',
+        'pdf' => 'application/pdf',
+        default => 'application/octet-stream',
+    };
+
+    return response(file_get_contents($fullPath), 200, [
+        'Content-Type' => $mime,
         'Cache-Control' => 'public, max-age=31536000',
     ]);
 })->where('path', '.*')->name('storage.public');
